@@ -1,0 +1,58 @@
+<Page x:Class="Bicycles.Pages.OrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Заказы" KeepAlive="True" FontFamily="{DynamicResource ShopFont}" FontSize="15">
+    <Grid Margin="24,20">
+            <DockPanel x:Name="OrdersPanel">
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                    <WrapPanel DockPanel.Dock="Right">
+                        <Button x:Name="AddOrderButton" Content="Добавить заказ" Style="{StaticResource PrimaryButton}" Click="AddOrderClick"/>
+                        <Button x:Name="EditOrderButton" Content="Изменить" Click="EditOrderClick"/>
+                        <Button x:Name="DeleteOrderButton" Content="Удалить" Click="DeleteOrderClick"/>
+                        <Button Content="Назад" Click="BackClick"/>
+                        <Button Content="Выйти" Click="SignOutClick"/>
+                    </WrapPanel>
+                    <TextBlock Text="Заказы" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </DockPanel>
+                <ListBox x:Name="OrderList" MouseDoubleClick="OrderDoubleClick" Background="Transparent"
+                         BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Padding" Value="1"/>
+                            <Setter Property="Margin" Value="0,0,0,7"/>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderThickness="1" BorderBrush="#CBC9D4" Background="White" CornerRadius="4" Padding="12">
+                                <DockPanel>
+                                    <Border DockPanel.Dock="Right" Width="155" Background="#F7F7FA"
+                                            CornerRadius="4" Margin="12,0,0,0" Padding="8">
+                                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                            <TextBlock Text="Дата выдачи" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{Binding DeliveryDate, StringFormat=dd.MM.yyyy}"
+                                                       FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <StackPanel>
+                                        <TextBlock FontSize="17" FontWeight="SemiBold">
+                                            <Run Text="{Binding OrderId, Mode=OneWay, StringFormat='Заказ № {0}'}"/>
+                                            <Run Text=" · "/><Run Text="{Binding Articles, Mode=OneWay}"/>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding Status, StringFormat='Статус: {0}'}" Margin="0,3,0,0"/>
+                                        <TextBlock Text="{Binding Address, StringFormat='Пункт выдачи: {0}'}" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding OrderDate, StringFormat='Дата заказа: {0:dd.MM.yyyy}'}"/>
+                                        <WrapPanel>
+                                            <TextBlock Text="{Binding Customer, StringFormat='Получатель: {0}'}" Margin="0,0,14,0"/>
+                                            <TextBlock Text="{Binding ReceiveCode, StringFormat='Код получения: {0}'}"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+    </Grid>
+</Page>
