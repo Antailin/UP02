@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <FontFamily x:Key="ShopFont">Arial</FontFamily>
+    <SolidColorBrush x:Key="HeaderBrush" Color="#F5DEB3"/>
+    <SolidColorBrush x:Key="HeaderTextBrush" Color="#251B11"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#DEB887"/>
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#251B11"/>
+    <SolidColorBrush x:Key="HighlightBrush" Color="#FFDEAD"/>
+    <SolidColorBrush x:Key="EmptyStockBrush" Color="#CDEBFF"/>
+</ResourceDictionary>

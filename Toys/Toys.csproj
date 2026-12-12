@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" />
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <ProjectGuid>{5FA24BDE-1D2E-59A2-833F-4E2604EA62DF}</ProjectGuid>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Toys</RootNamespace>
+    <AssemblyName>Toys</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>7.3</LangVersion>
+    <ApplicationIcon>images\icon.ico</ApplicationIcon>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <PackageReference Include="EntityFramework" Version="6.2.0"/>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></ApplicationDefinition>
+    <Page Include="MainWindow.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Dictionary.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Theme.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Pages\AuthPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Pages\AdminPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Pages\ManagerPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Pages\CatalogPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Pages\OrdersPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Windows\ProductEditor.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Windows\OrderEditor.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
+    <Compile Include="Categories.cs"><DependentUpon>Model1.tt</DependentUpon></Compile>
+    <Compile Include="Core.cs" />
+    <Compile Include="MainWindow.xaml.cs"><DependentUpon>MainWindow.xaml</DependentUpon></Compile>
+    <Compile Include="Manufacturers.cs"><DependentUpon>Model1.tt</DependentUpon></Compile>
+    <Compile Include="Model1.Context.cs"><DependentUpon>Model1.Context.tt</DependentUpon></Compile>
+    <Compile Include="Model1.cs"><DependentUpon>Model1.tt</DependentUpon></Compile>
+    <Compile Include="Models\CatalogRows.cs" />
+    <Compile Include="OrderItems.cs"><DependentUpon>Model1.tt</DependentUpon></Compile>
+    <Compile Include="Orders.cs"><DependentUpon>Model1.tt</DependentUpon></Compile>
+    <Compile Include="OrderStatuses.cs"><DependentUpon>Model1.tt</DependentUpon></Compile>
+    <Compile Include="Pages\AdminPage.xaml.cs"><DependentUpon>AdminPage.xaml</DependentUpon></Compile>
+    <Compile Include="Pages\AuthPage.xaml.cs"><DependentUpon>AuthPage.xaml</DependentUpon></Compile>
+    <Compile Include="Pages\CatalogPage.xaml.cs"><DependentUpon>CatalogPage.xaml</DependentUpon></Compile>
+    <Compile Include="Pages\ManagerPage.xaml.cs"><DependentUpon>ManagerPage.xaml</DependentUpon></Compile>
+    <Compile Include="Pages\OrdersPage.xaml.cs"><DependentUpon>OrdersPage.xaml</DependentUpon></Compile>
+    <Compile Include="PickupPoints.cs"><DependentUpon>Model1.tt</DependentUpon></Compile>
+    <Compile Include="Products.cs"><DependentUpon>Model1.tt</DependentUpon></Compile>
+    <Compile Include="Roles.cs"><DependentUpon>Model1.tt</DependentUpon></Compile>
+    <Compile Include="Suppliers.cs"><DependentUpon>Model1.tt</DependentUpon></Compile>
+    <Compile Include="Units.cs"><DependentUpon>Model1.tt</DependentUpon></Compile>
+    <Compile Include="Users.cs"><DependentUpon>Model1.tt</DependentUpon></Compile>
+    <Compile Include="Windows\OrderEditor.xaml.cs"><DependentUpon>OrderEditor.xaml</DependentUpon></Compile>
+    <Compile Include="Windows\ProductEditor.xaml.cs"><DependentUpon>ProductEditor.xaml</DependentUpon></Compile>
+    <None Include="App.config" />
+    <EntityDeploy Include="Model1.edmx"><SubType>Designer</SubType></EntityDeploy>
+    <None Include="Model1.edmx.diagram"><DependentUpon>Model1.edmx</DependentUpon></None>
+    <None Include="Model1.tt"><Generator>TextTemplatingFileGenerator</Generator><DependentUpon>Model1.edmx</DependentUpon><LastGenOutput>Model1.cs</LastGenOutput></None>
+    <None Include="Model1.Context.tt"><Generator>TextTemplatingFileGenerator</Generator><DependentUpon>Model1.edmx</DependentUpon><LastGenOutput>Model1.Context.cs</LastGenOutput></None>
+    <Content Include="images\**\*"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+  </ItemGroup>
+  <ItemGroup><Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" /></ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
