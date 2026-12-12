@@ -1,0 +1,71 @@
+<Window x:Class="Materials.Windows.ProductEditor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="650" Height="730" MinWidth="520" MinHeight="430"
+        Style="{StaticResource ShopWindowStyle}" WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <Style TargetType="DockPanel" x:Key="EditorRow">
+            <Setter Property="Margin" Value="0,0,10,9"/>
+        </Style>
+        <Style TargetType="Label" x:Key="EditorLabel">
+            <Setter Property="Width" Value="155"/>
+            <Setter Property="Padding" Value="0,6,5,0"/>
+        </Style>
+    </Window.Resources>
+    <Border Background="{StaticResource WindowBrush}">
+        <DockPanel Margin="22">
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+                <Button Content="Сохранить" IsDefault="True" Click="SaveClick" Style="{StaticResource PrimaryButton}"/>
+                <Button Content="Назад" IsCancel="True"/>
+            </StackPanel>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <StackPanel>
+                <DockPanel x:Name="numberRow" Style="{StaticResource EditorRow}">
+                    <Label Content="Артикул" Style="{StaticResource EditorLabel}" DockPanel.Dock="Left"/>
+                    <TextBox x:Name="number" IsReadOnly="True"/>
+                </DockPanel>
+                <DockPanel Style="{StaticResource EditorRow}">
+                    <Label Content="Наименование" Style="{StaticResource EditorLabel}" DockPanel.Dock="Left"/>
+                    <TextBox x:Name="name" MaxLength="200"/>
+                </DockPanel>
+                <DockPanel Style="{StaticResource EditorRow}">
+                    <Label Content="Категория" Style="{StaticResource EditorLabel}" DockPanel.Dock="Left"/>
+                    <ComboBox x:Name="category" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                </DockPanel>
+                <DockPanel Style="{StaticResource EditorRow}">
+                    <Label Content="Описание" Style="{StaticResource EditorLabel}" DockPanel.Dock="Left"/>
+                    <TextBox x:Name="description" TextWrapping="Wrap" AcceptsReturn="True" Height="85" VerticalScrollBarVisibility="Auto"/>
+                </DockPanel>
+                <DockPanel Style="{StaticResource EditorRow}">
+                    <Label Content="Производитель" Style="{StaticResource EditorLabel}" DockPanel.Dock="Left"/>
+                    <ComboBox x:Name="manufacturer" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                </DockPanel>
+                <DockPanel Style="{StaticResource EditorRow}">
+                    <Label Content="Поставщик" Style="{StaticResource EditorLabel}" DockPanel.Dock="Left"/>
+                    <ComboBox x:Name="supplier" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                </DockPanel>
+                <DockPanel Style="{StaticResource EditorRow}">
+                    <Label Content="Цена, ₽" Style="{StaticResource EditorLabel}" DockPanel.Dock="Left"/>
+                    <TextBox x:Name="price"/>
+                </DockPanel>
+                <DockPanel Style="{StaticResource EditorRow}">
+                    <Label Content="Единица измерения" Style="{StaticResource EditorLabel}" DockPanel.Dock="Left"/>
+                    <ComboBox x:Name="unit" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                </DockPanel>
+                <DockPanel Style="{StaticResource EditorRow}">
+                    <Label Content="Количество" Style="{StaticResource EditorLabel}" DockPanel.Dock="Left"/>
+                    <TextBox x:Name="stock"/>
+                </DockPanel>
+                <DockPanel Style="{StaticResource EditorRow}">
+                    <Label Content="Скидка, %" Style="{StaticResource EditorLabel}" DockPanel.Dock="Left"/>
+                    <TextBox x:Name="discount"/>
+                </DockPanel>
+                <StackPanel Orientation="Horizontal" Margin="155,5,0,0">
+                    <Button Content="Выбрать фото" VerticalAlignment="Center" Click="ChoosePhoto"/>
+                    <Image x:Name="preview" Width="160" Height="105" Stretch="Uniform"/>
+                </StackPanel>
+              </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </Border>
+</Window>

@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <FontFamily x:Key="ShopFont">Calibri</FontFamily>
+    <SolidColorBrush x:Key="HeaderBrush" Color="#DAA520"/>
+    <SolidColorBrush x:Key="HeaderTextBrush" Color="#211808"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#B8860B"/>
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#211808"/>
+    <SolidColorBrush x:Key="HighlightBrush" Color="#F4A460"/>
+    <SolidColorBrush x:Key="EmptyStockBrush" Color="#CDEBFF"/>
+</ResourceDictionary>
